@@ -1,0 +1,595 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f8f5f1;
+    color:#2d170d;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    width:250px;
+    background:#2d170d;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:30px 25px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo i{
+    color:#f2b233;
+    font-size:24px;
+}
+
+.logo h2{
+    font-size:24px;
+}
+
+nav{
+    padding:20px 15px;
+}
+
+nav a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    margin-bottom:10px;
+    transition:.3s;
+}
+
+nav a:hover{
+    background:#4b2b18;
+}
+
+nav a.active{
+    background:#f2b233;
+    color:#2d170d;
+    font-weight:600;
+}
+
+.sidebar-footer{
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+}
+
+.user{
+    margin-bottom:20px;
+}
+
+.user small{
+    color:#ccc;
+}
+
+.logout{
+    width:100%;
+    border:none;
+    background:none;
+    color:white;
+    text-align:left;
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.logout:hover{
+    background:#4b2b18;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content{
+    flex:1;
+    padding:35px 40px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+#currentDate{
+    color:#7b6e63;
+}
+
+.new-btn{
+    background:#3b2112;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+.new-btn:hover{
+    background:#5b311a;
+}
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    font-size:44px;
+    color:#2d170d;
+}
+
+/* ==========================================
+   FORM CARD
+========================================== */
+
+.request-card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+    margin-bottom:25px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+    font-size:13px;
+    color:#777;
+    margin-bottom:8px;
+}
+
+.input-group input{
+    height:48px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:12px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus{
+    border-color:#f2b233;
+}
+
+.full{
+    margin-bottom:20px;
+}
+
+.button-row{
+    display:flex;
+    gap:15px;
+}
+
+.submit-btn{
+    flex:1;
+    height:50px;
+    border:none;
+    background:#3b2112;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.submit-btn:hover{
+    background:#5b311a;
+}
+
+.cancel-btn{
+    width:120px;
+    border:none;
+    border-radius:10px;
+    background:#efefef;
+    cursor:pointer;
+}
+
+/* ==========================================
+   FILTERS
+========================================== */
+
+.filters{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.filter{
+    border:none;
+    background:white;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.filter.active{
+    background:#3b2112;
+    color:white;
+}
+
+/* ==========================================
+   REQUEST CARD
+========================================== */
+
+.req-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:22px 25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+    transition:.25s;
+
+}
+
+.req-card:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.req-left h3{
+
+    font-size:18px;
+
+    margin-bottom:5px;
+
+}
+
+.req-left small{
+
+    color:#777;
+
+}
+
+.req-purpose{
+
+    margin:10px 0;
+
+    font-size:16px;
+
+}
+
+.req-right{
+
+    text-align:right;
+
+}
+
+.req-right h2{
+
+    margin-bottom:15px;
+
+    font-size:30px;
+
+}
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.badge{
+
+    padding:8px 18px;
+
+    border-radius:25px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    display:inline-block;
+
+}
+
+.pending{
+
+    background:#fff4d7;
+
+    color:#b88400;
+
+}
+
+.approved{
+
+    background:#dff6e7;
+
+    color:#168653;
+
+}
+
+.rejected{
+
+    background:#fde2e2;
+
+    color:#c0392b;
+
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.actions{
+
+    margin-top:15px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:10px;
+
+}
+
+.actions button{
+
+    border:none;
+
+    padding:9px 16px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    color:white;
+
+}
+
+.approve-btn{
+
+    background:#0b9d58;
+
+}
+
+.reject-btn{
+
+    background:#d93025;
+
+}
+
+.delete-btn{
+
+    background:#6c757d;
+
+}
+
+/* ==========================================
+   TOAST
+========================================== */
+
+#toast{
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    background:#18a558;
+
+    color:white;
+
+    padding:16px 28px;
+
+    border-radius:12px;
+
+    display:none;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
+
+.form-row{
+
+    grid-template-columns:1fr;
+
+}
+
+.req-card{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.req-right{
+
+    width:100%;
+
+    margin-top:20px;
+
+    text-align:left;
+
+}
+
+.actions{
+
+    justify-content:flex-start;
+
+}
+
+}
+
+@media(max-width:850px){
+
+.sidebar{
+
+    width:90px;
+
+}
+
+.logo h2,
+nav a{
+
+    font-size:0;
+
+}
+
+nav a i{
+
+    font-size:20px;
+
+}
+
+.sidebar-footer{
+
+    display:none;
+
+}
+
+.main-content{
+
+    padding:20px;
+
+}
+
+.page-title h1{
+
+    font-size:34px;
+
+}
+
+.topbar{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+}
+
+}
+/* ==========================================
+SUMMARY
+========================================== */
+
+.summary{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+margin-bottom:30px;
+
+}
+
+.summary-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:18px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+}
+
+.summary-card small{
+
+color:#888;
+
+}
+
+.summary-card h2{
+
+margin-top:8px;
+
+font-size:34px;
+
+}
+
+/* ==========================================
+SEARCH
+========================================== */
+
+.search-bar{
+
+margin-bottom:20px;
+
+}
+
+.search-bar input{
+
+width:100%;
+
+height:48px;
+
+padding:12px 18px;
+
+border:1px solid #ddd;
+
+border-radius:12px;
+
+font-size:15px;
+
+outline:none;
+
+}
+
+.search-bar input:focus{
+
+border-color:#f2b233;
+
+}

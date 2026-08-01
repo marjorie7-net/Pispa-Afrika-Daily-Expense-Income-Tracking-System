@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pispa Afrika Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===================== SIDEBAR ===================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Pispa Afrika</h2>
+        </div>
+
+        <nav>
+
+            <a href="index.html" class="active">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+
+            <a href="income.html">
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+                Income & Expenses
+            </a>
+
+            <a href="requisitions.html">
+                <i class="fa-regular fa-clipboard"></i>
+                Cash Requisitions
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-column"></i>
+                Weekly Reports
+            </a>
+
+            <a href="team.html">
+                <i class="fa-solid fa-users"></i>
+                Team
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="user">
+
+                <strong>Super Admin</strong>
+                <small>Super Administrator</small>
+
+            </div>
+
+            <button class="logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- ===================== MAIN ===================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div id="currentDate"></div>
+
+            <div class="approval">
+
+                <i class="fa-regular fa-clock"></i>
+
+                <span>2 Requisitions Awaiting Approval</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <div>
+
+                <h1>Welcome, Super</h1>
+
+                <p>Here's where cash stands today.</p>
+
+            </div>
+
+            <button id="showForm">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Record Entry
+
+            </button>
+
+        </section>
+
+
+        <!-- RECORD ENTRY -->
+
+        <section class="record-card" id="recordCard">
+
+            <div class="form-row">
+
+                <div class="input-group">
+
+                    <label>Type</label>
+
+                    <select id="type">
+
+                        <option value="Income">Income</option>
+
+                        <option value="Expense">Expense</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Category</label>
+
+                    <select id="category">
+
+                        <option>Sales Revenue</option>
+                        <option>Printing</option>
+                        <option>Branding</option>
+                        <option>Transport</option>
+                        <option>Utilities</option>
+                        <option>Fuel</option>
+                        <option>Maintenance</option>
+                        <option>Salary</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Amount</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="0.00">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Date</label>
+
+                    <input type="date" id="date">
+
+                </div>
+
+                <div class="buttons">
+
+                    <button id="saveRecord" class="save">
+
+                        Save
+
+                    </button>
+
+                    <button id="cancelRecord" class="cancel">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <input
+                type="text"
+                id="description"
+                placeholder="Description (optional)">
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary">
+
+            <div class="card income">
+
+                <h4>TODAY'S INCOME</h4>
+
+                <h2 id="todayIncome">UGX 0</h2>
+
+            </div>
+
+            <div class="card expense">
+
+                <h4>TODAY'S EXPENSES</h4>
+
+                <h2 id="todayExpense">UGX 0</h2>
+
+            </div>
+
+            <div class="card net">
+
+                <h4>TODAY'S NET</h4>
+
+                <h2 id="todayNet">UGX 0</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOWER GRID -->
+
+        <section class="bottom-grid">
+
+            <!-- WEEK TABLE -->
+
+            <div class="table-card">
+
+                <h2>This Week So Far</h2>
+
+                <div class="weekTotals">
+
+                    <div>
+
+                        <small>Income</small>
+
+                        <h3 id="weekIncome">UGX 0</h3>
+
+                    </div>
+
+                    <div>
+
+                        <small>Expenses</small>
+
+                        <h3 id="weekExpense">UGX 0</h3>
+
+                    </div>
+
+                    <div>
+
+                        <small>Net</small>
+
+                        <h3 id="weekNet">UGX 0</h3>
+
+                    </div>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recordsTable">
+
+                        <!-- JavaScript Inserts Records Here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- REQUISITIONS -->
+
+            <div class="requisition-card">
+
+                <h2>Pending Requisitions</h2>
+
+                <div class="requisition-list">
+
+                    <div class="req">
+
+                        <div>
+
+                            <strong>Amara Obi</strong>
+
+                            <small>Generator Fuel Restock</small>
+
+                        </div>
+
+                        <span>UGX 45,000</span>
+
+                    </div>
+
+                    <div class="req">
+
+                        <div>
+
+                            <strong>Tunde Bakare</strong>
+
+                            <small>Vehicle Repair</small>
+
+                        </div>
+
+                        <span>UGX 62,000</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SUCCESS MESSAGE -->
+
+<div id="toast">
+
+    ✔ Record Saved Successfully!
+
+</div>
+
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
